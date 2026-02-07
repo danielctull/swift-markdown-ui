@@ -10,12 +10,8 @@ struct ThematicBreakView: View {
     self.thematicBreak = thematicBreak
   }
 
-  private var content: some View {
-    Text(thematicBreak.format())
-  }
-
   var body: some View {
-    let configuration = ThematicBreakStyleConfiguration(content: content)
+    let configuration = ThematicBreakStyleConfiguration(content: Divider())
     AnyView(style.resolve(configuration: configuration))
   }
 }
