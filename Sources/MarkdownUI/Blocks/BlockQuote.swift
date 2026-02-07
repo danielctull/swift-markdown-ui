@@ -15,7 +15,9 @@ struct BlockQuoteView: View {
   }
 
   var body: some View {
-    let configuration = BlockQuoteStyleConfiguration(content: content)
+    let configuration = BlockQuoteStyleConfiguration(
+      content: Text(AttributedString(markup: blockQuote))
+    )
     AnyView(style.resolve(configuration: configuration))
   }
 }
@@ -23,6 +25,7 @@ struct BlockQuoteView: View {
 private struct DefaultBlockQuoteStyle: BlockQuoteStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.content
+      .padding()
   }
 }
 
