@@ -22,7 +22,10 @@ public struct DocumentView: View {
 
 private struct DefaultDocumentStyle: DocumentStyle {
   func makeBody(configuration: Configuration) -> some View {
-    configuration.content
+    VStack(alignment: .leading, spacing: 8) {
+      configuration.content
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    }
   }
 }
 
@@ -92,4 +95,129 @@ private struct ResolvedDocumentStyle<Style: DocumentStyle>: View {
   var body: some View {
     style.makeBody(configuration: configuration)
   }
+}
+
+
+
+
+
+
+enum Style {
+
+  struct Document: DocumentStyle {
+    func makeBody(configuration: Configuration) -> some View {
+      VStack(alignment: .leading, spacing: 16) {
+        configuration.content
+          .fontDesign(.serif)
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+      }
+    }
+  }
+
+  struct Heading: HeadingStyle {
+    func makeBody(configuration: Configuration) -> some View {
+
+      let font: Font = switch configuration.level {
+      case 1: .largeTitle
+      case 2: .title
+      case 3: .title2
+      case 4: .title3
+      case 5: .headline
+      default: .subheadline
+      }
+
+      configuration.content
+        .font(font)
+        .fontWeight(.bold)
+
+    }
+  }
+
+  struct Paragraph: ParagraphStyle {
+    func makeBody(configuration: Configuration) -> some View {
+      configuration.content
+        .fontWeight(.light)
+    }
+  }
+
+  struct CodeBlock: CodeBlockStyle {
+    func makeBody(configuration: Configuration) -> some View {
+      configuration.content
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background {
+          RoundedRectangle(cornerRadius: 8)
+            .fill(.gray.opacity(0.1))
+          RoundedRectangle(cornerRadius: 8)
+            .stroke(.gray.opacity(0.3))
+        }
+    }
+  }
+
+  struct BlockQuote: BlockQuoteStyle {
+    func makeBody(configuration: Configuration) -> some View {
+      VStack(alignment: .leading, spacing: 8) {
+        configuration.content 
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+      .padding()
+      .background {
+        RoundedRectangle(cornerRadius: 8)
+          .fill(.blue.opacity(0.1))
+        RoundedRectangle(cornerRadius: 8)
+          .stroke(.blue.opacity(0.3))
+      }
+    }
+  }
+}
+
+#Preview {
+
+
+
+  let doc = DocumentView(document: Document(parsing: """
+    # Heading 1
+    
+    ## Heading 2
+    
+    ### Heading 3
+    
+    #### Heading 4
+    
+    ##### Heading 5
+
+    This is a paragraph with a [link](https://example.com) and **bold**, *italic* and ~strikethrough~ text.
+    
+    > Hello.
+    > 
+    > This is a block quote.
+    > > with another one inside
+    > >
+    > > ooops
+    
+    ```swift
+    var body: some View {
+      style.makeBody(configuration: configuration)
+    }
+    ```
+    
+    ---
+
+    Another paragraph
+    """))
+
+  ZStack {
+    Color(nsColor: .textBackgroundColor)
+      .edgesIgnoringSafeArea(.all)
+    ScrollView {
+      doc
+        .padding()
+    }
+  }
+  .frame(height: 600)
+  .documentStyle(Style.Document())
+  .headingStyle(Style.Heading())
+  .paragraphStyle(Style.Paragraph())
+  .codeBlockStyle(Style.CodeBlock())
+  .blockQuoteStyle(Style.BlockQuote())
 }

@@ -10,13 +10,15 @@ struct CodeBlockView: View {
     self.codeBlock = codeBlock
   }
 
+  private var content: some View {
+    // The last character of a code block appears to be a new line.
+    var string = AttributedString(codeBlock.code.dropLast())
+    string.inlinePresentationIntent = .code
+    return Text(string)
+  }
+
   var body: some View {
-    let configuration = CodeBlockStyleConfiguration(
-      content: Text(
-        AttributedString(markup: codeBlock)
-          .addingPresentationIntent(.code)
-      )
-    )
+    let configuration = CodeBlockStyleConfiguration(content: content)
     AnyView(style.resolve(configuration: configuration))
   }
 }
@@ -24,7 +26,6 @@ struct CodeBlockView: View {
 private struct DefaultCodeBlockStyle: CodeBlockStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.content
-      .padding()
   }
 }
 

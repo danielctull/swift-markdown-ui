@@ -11,21 +11,21 @@ struct BlockQuoteView: View {
   }
 
   private var content: some View {
-    Text(blockQuote.format())
+    BlockContainerView(container: blockQuote)
   }
 
   var body: some View {
-    let configuration = BlockQuoteStyleConfiguration(
-      content: Text(AttributedString(markup: blockQuote))
-    )
+    let configuration = BlockQuoteStyleConfiguration(content: content)
     AnyView(style.resolve(configuration: configuration))
   }
 }
 
 private struct DefaultBlockQuoteStyle: BlockQuoteStyle {
   func makeBody(configuration: Configuration) -> some View {
-    configuration.content
-      .padding()
+    VStack(alignment: .leading, spacing: 8) {
+      configuration.content
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    }
   }
 }
 
