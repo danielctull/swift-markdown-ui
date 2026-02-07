@@ -24,6 +24,7 @@ struct CodeBlockView: View {
 private struct DefaultCodeBlockStyle: CodeBlockStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.content
+      .padding()
   }
 }
 
