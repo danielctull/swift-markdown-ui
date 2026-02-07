@@ -81,7 +81,7 @@ private struct InlineMarkupVisitor: MarkupVisitor {
 
 extension AttributedString {
   /// Merges an `InlinePresentationIntent` into each run, preserving existing intents.
-  fileprivate func addingPresentationIntent(
+  func addingPresentationIntent(
     _ intent: InlinePresentationIntent
   ) -> AttributedString {
     transformingAttributes(\.inlinePresentationIntent) { attr in
